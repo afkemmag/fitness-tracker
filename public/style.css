@@ -1,0 +1,140 @@
+:root {
+  --sky: #D2E6EE;
+  --pink: #E26EC0;
+  --ink: #132A34;
+  --mist: #BBD9E6;
+  --blue: #5166B8;
+  --paper: white;
+  font: 100%/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--sky);
+  font-variant-numeric: tabular-nums;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+button, a, .brand, .eyebrow, dt {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+button, a { min-height: 44px; font-weight: 650; }
+button { cursor: pointer; border: 0; padding: 0; background: none; justify-content: center; }
+svg { flex: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.exercise :focus-visible { outline-color: var(--paper); }
+.htmx-request button { cursor: progress; text-decoration: underline; }
+.signin { width: min(90%, 25rem); margin: 15vh auto; }
+.signin form { display: grid; gap: 1rem; background: white; padding: 2rem; border-radius: 1rem; }
+.signin input { min-width: 0; padding: .65rem; border: 1px solid var(--blue); border-radius: .5rem; }
+.signin button { background: var(--ink); color: white; border-radius: .5rem; }
+
+/* Masthead */
+.mast, .content { max-width: 70rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 4rem); }
+.mast, nav, .heading, .line, .year dl > div, .logbook li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mast { padding-block: 1.25rem; gap: 1rem; }
+.brand { font-size: 1.4rem; font-weight: 850; letter-spacing: -.055em; }
+.brand svg { width: 2.5rem; height: 2.5rem; padding: .4rem; border-radius: 50%; background: var(--ink); color: var(--pink); }
+nav { margin-left: auto; gap: .25rem; }
+nav a, .logout { padding-inline: 1rem; border-radius: 2rem; font-size: .9375rem; }
+.logout { width: 44px; }
+nav a:hover, .logout:hover { background: var(--mist); }
+nav a[aria-current] { background: var(--paper); }
+
+/* The two halves share a single weekly workspace. */
+.content { padding-block: clamp(1.5rem, 4vw, 3.75rem) 4rem; }
+h1, .heading { margin-bottom: 1.6rem; }
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -.065em; }
+.heading { align-items: baseline; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.heading h1 { margin: 0; }
+.heading time { font-weight: 550; font-size: 1.125rem; }
+h2 { font-size: 1.35rem; letter-spacing: -.04em; line-height: 1.25; }
+.focus, .summary { display: grid; grid-template-columns: 1fr 1.1fr; }
+.focus { border-radius: 1.65rem; overflow: hidden; background: var(--paper); }
+.exercise, .weekly { padding: clamp(1.5rem, 3.3vw, 2.75rem); min-width: 0; }
+.exercise { background: var(--ink); color: var(--paper); }
+.eyebrow { color: var(--pink); text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+.eyebrow svg { width: 24px; height: 24px; }
+.exercise p { font-size: clamp(1.8rem, 3.2vw, 2.45rem); font-weight: 750; line-height: 1.12; letter-spacing: -.05em; margin: 1.2rem 0 1.75rem; }
+.done, .alternatives, .duration { display: flex; align-items: center; gap: .75rem; }
+.duration, .done button, .preferences button {
+  min-height: 3.5rem;
+  border-radius: .85rem;
+  color: var(--ink);
+  font-weight: 750;
+}
+.duration { background: var(--paper); padding-inline: .75rem; gap: .3rem; font-size: .875rem; }
+.duration input { width: 4.3rem; font-size: 1.2rem; background: none; border: 0; padding: 0; text-align: center; }
+.done button, .preferences button { flex: 1; background: var(--pink); padding-inline: .75rem; }
+.done button:hover { background: var(--mist); }
+.alternatives { margin-top: .875rem; justify-content: space-between; flex-wrap: wrap; gap: 0 .75rem; }
+.alternatives button, .undo button { font-size: .9375rem; color: var(--sky); }
+.alternatives button:hover, .undo button:hover, .line a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+.weekly { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; }
+.line { flex-wrap: wrap; gap: .5rem; }
+.line > span, .line a { font-size: .9rem; font-weight: 600; }
+.score { font-weight: 650; font-size: 1.2rem; color: var(--blue); }
+.score strong { font-size: 3.6rem; letter-spacing: -.06em; color: var(--ink); line-height: 1; }
+progress { display: block; width: 100%; height: .7rem; border: none; border-radius: 1rem; overflow: hidden; background: var(--sky); accent-color: var(--blue); }
+progress::-webkit-progress-bar { background: var(--sky); }
+progress::-webkit-progress-value { background: var(--blue); border-radius: 1rem; }
+progress::-moz-progress-bar { background: var(--blue); }
+.week { display: flex; justify-content: space-between; gap: .15rem; }
+.week time { display: grid; justify-items: center; gap: .5rem; font-size: .8rem; font-weight: 550; }
+.week span {
+  display: grid; place-items: center;
+  width: clamp(2rem, 4vw, 2.65rem); aspect-ratio: 1;
+  border-radius: 50%; font-size: 1rem; font-weight: 700;
+}
+.week [aria-current] span { outline: 3px solid var(--pink); outline-offset: 1px; }
+.week [aria-current] time { font-weight: 800; }
+.completed span { color: var(--paper); background: var(--blue); }
+.skipped span, .snoozed span { background: var(--mist); }
+
+/* Activity ledger */
+.summary { grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 7vw, 6rem); margin-top: 2.5rem; }
+.summary .line, .year h2 { min-height: 3.5rem; }
+.year h2 { display: flex; align-items: center; }
+.logbook li, .year dl > div, .empty { border-top: 2px solid var(--mist); padding-block: 1rem; }
+.logbook li, .year dt { gap: .75rem; font-weight: 550; }
+.logbook li span { margin-left: auto; font-weight: 700; }
+.logbook li svg, .year svg { color: var(--ink); }
+.year dd { font-size: 1.5rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.empty { max-width: 100%; text-wrap: pretty; }
+
+/* Preferences */
+.preferences { max-width: 38rem; border-top: 2px solid var(--mist); }
+.preferences label { display: grid; gap: .45rem; font-weight: 650; margin-top: 1.5rem; }
+.preferences input { min-width: 0; width: 100%; border: 1px solid var(--ink); background: var(--paper); border-radius: .65rem; padding: .75rem; font-weight: 450; }
+.preferences small { display: block; margin-top: .5rem; font-size: .9rem; }
+.preferences .toggle { display: flex; align-items: center; gap: .7rem; min-height: 44px; cursor: pointer; }
+.toggle input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--blue); }
+.preferences button { padding-inline: 1.75rem; margin-top: 1.5rem; }
+.preferences button:hover { color: var(--paper); background: var(--ink); }
+
+@media (max-width: 51rem) {
+  .mast, .content { max-width: 40rem; }
+  .mast { flex-wrap: wrap; padding-block: .85rem; gap: .75rem; }
+  nav { order: 1; width: 100%; }
+  nav a { padding-inline: .5rem; justify-content: center; flex: 1; }
+  .focus, .summary { grid-template-columns: 1fr; }
+  .summary { margin-top: 1.5rem; }
+  .week span { width: clamp(1.8rem, 8.3vw, 2.65rem); }
+  .heading time { font-size: 1rem; }
+}
+@media (max-width: 25rem) {
+  nav a, .alternatives button { font-size: .875rem; gap: .25rem; padding-inline: .25rem; }
+  nav svg { display: none; }
+  .exercise, .weekly { padding: 1.25rem 1rem; }
+  .duration { padding-inline: .5rem; }
+  .done button { gap: .25rem; padding-inline: .375rem; }
+  .week time { font-size: .75rem; }
+  .heading { display: grid; }
+}
