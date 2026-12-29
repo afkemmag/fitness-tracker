@@ -1,0 +1,6 @@
+(dirs src)
+(include_subdirs unqualified)
+(melange.emit
+ (target app)
+ (module_systems es6)
+ (preprocess (pps melange.ppx)))
