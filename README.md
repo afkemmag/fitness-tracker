@@ -27,6 +27,12 @@ npx wrangler d1 migrations apply DB --local
 
 The all-zero binding is for local use. For deployment, provision a D1 database on Workers Free and supply the actual database ID in a private deployment config. Apply reviewed migrations before routing traffic. Never commit `.dev.vars` or database exports.
 
+## Private dashboard
+
+Set a randomly generated `OWNER_KEY` (at least 32 characters) in `.dev.vars` locally, and as a Worker secret in production. Do not use the Telegram token as the key. Sign in at `/`; sessions expire after seven days or when the key rotates. Use localhost for local development and HTTPS in production. Settings control the weekly goal, IANA time zone, reminder time and opt-in. The history window is 366 days. Telegram changes appear on reload.
+
+`npm run build` also copies pinned HTMX and builds a Lucide sprite from selected icons. The browser needs no CDN. A hosted build needs opam and Melange installed before running the npm build; a Node-only deploy will not compile the OCaml sources. Keep production deploys off PR branches.
+
 ## Telegram
 
 Set `TELEGRAM_OWNER_ID` (numeric private user ID), `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` as Worker secrets. Register the HTTPS `/telegram/webhook` endpoint with Telegram `setWebhook`, supplying the same random `secret_token`. Verify `getWebhookInfo` privately and send `/start`. Never log token-bearing URLs. Do not point a preview or test Worker at the production bot.
