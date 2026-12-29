@@ -26,3 +26,9 @@ npx wrangler d1 migrations apply DB --local
 ```
 
 The all-zero binding is for local use. For deployment, provision a D1 database on Workers Free and supply the actual database ID in a private deployment config. Apply reviewed migrations before routing traffic. Never commit `.dev.vars` or database exports.
+
+## Telegram
+
+Set `TELEGRAM_OWNER_ID` (numeric private user ID), `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` as Worker secrets. Register the HTTPS `/telegram/webhook` endpoint with Telegram `setWebhook`, supplying the same random `secret_token`. Verify `getWebhookInfo` privately and send `/start`. Never log token-bearing URLs. Do not point a preview or test Worker at the production bot.
+
+`/today` shows the current goal. `/done` and Done record 30 minutes. Skip ends the day; Snooze requests a follow-up in 30 minutes. The scheduler checks every five minutes. Reminders start disabled, stop at the weekly target and are silent outside 07:00–22:00 local time. At most one initial and one follow-up slot per day; an uncertain send consumes its slot rather than risking duplicates. Test receipt with your PC off before relying on it.
